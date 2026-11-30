@@ -80,16 +80,17 @@ end     BE16 package CRC + 14 × 0x00
 | D850 | C:1.31 | `C5005F49CFF65525` | [docs/k8-dslr.en.md](k8-dslr.en.md) |
 | D5 | C:1.50 | `1F0CE7E3DDA60907` | [docs/k8-dslr.en.md](k8-dslr.en.md) |
 | D500 | C:1.40 | `66A13EE6A8573486` | [docs/k8-dslr.en.md](k8-dslr.en.md) |
-| D3400 | C:1.13 | `AF08FBDBB582B587` | [docs/k8-dslr.en.md](k8-dslr.en.md) |
+| D3400 | C:1.13 | `AF08FBDBB582B587` | [docs/k8-dslr.en.md](k8-dslr.en.md); external LV-timeout report in [d3400-wrapper-b.en.md](d3400-wrapper-b.en.md) §7.1 |
 | D5600 | C:1.20 | `6FA0738BE53A7DE7` | [docs/k8-dslr.en.md](k8-dslr.en.md) |
-| D7500 | C:1.10–1.12 | `DC73A05066D1868C` | [d7500-external-verification.en.md](d7500-external-verification.en.md), issue [#2](https://github.com/LuoStickmin/Nikon-Expeed-4-and-5-firmware-tool/issues/2) |
+| D7500 | C:1.10–1.12 | `DC73A05066D1868C` | [d7500-external-verification.en.md](d7500-external-verification.en.md), issue [#2](https://github.com/LuoStickmin/Nikon-Expeed-4-and-5-firmware-tool/issues/2), issue [#3](https://github.com/LuoStickmin/Nikon-Expeed-4-and-5-firmware-tool/issues/3) |
 
 Boundaries:
 
 - K8 is per-model; never reuse it across models.
 - Whether different firmware versions of the same model share K8 is unverified here;
   an external D7500 project reports one `K8` (`DC73A05066D1868C`, issue #2) covering
-  C 1.10/1.11/1.12, see [d7500-external-verification.en.md](d7500-external-verification.en.md).
+  C 1.10/1.11/1.12, and issue #3 verified the digest on a real C1.12 image; see
+  [d7500-external-verification.en.md](d7500-external-verification.en.md).
 - A matching digest proves container consistency, **not** camera acceptance or
   image trust.
 - D3400's trailing 12 header bytes are non-zero; the tool copies them verbatim.
@@ -159,12 +160,12 @@ Not part of the legacy DSLR container:
 | D750 1.01/1.02/1.11/1.15 | A | — | encrypted; `_wma` tag `crc.bin` |
 | D810 1.02/1.14 | A | — | 1.14 is a plaintext sample |
 | D810A 1.03 | A | — | encrypted |
-| D3400 1.10/1.13 | **B** | `AF08FBDBB582B587` (1.13) | Expeed 4; trailing 12 header bytes non-zero |
+| D3400 1.10/1.13 | **B** | `AF08FBDBB582B587` (1.13) | Expeed 4; trailing 12 header bytes non-zero; Discord-reported LV-timeout modification (not reproduced) |
 | D5600 1.20 | **B** | `6FA0738BE53A7DE7` | Expeed 4; K8 recovered |
 | D850 1.31 | **B** | `C5005F49CFF65525` | Expeed 5 |
 | D5 1.50 | **B** | `1F0CE7E3DDA60907` | Expeed 5 |
 | D500 1.40 | **B** | `66A13EE6A8573486` | Expeed 5 |
-| D7500 1.12 | **B** | `DC73A05066D1868C` | Expeed 5; modules `a1450` / `_wma_ver01.11.00` / `b1450_112`; digest not re-checked here |
+| D7500 1.12 | **B** | `DC73A05066D1868C` | Expeed 5; modules `a1450` / `_wma_ver01.11.00` / `b1450_112`; digest verified on a real C1.12 header in issue #3 |
 | Z 5II / Z 50II / Z 6III / ZR | new `0x260` | — | identify/reject only |
 
 > “Encrypted” means the body is XORed; the header and space label remain plaintext.

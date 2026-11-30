@@ -78,15 +78,16 @@ A/B 的 body 内部结构、模块 CRC、包 CRC、XOR 加密方式完全一致�
 | D850 | C:1.31 | `C5005F49CFF65525` | [docs/k8-dslr.md](k8-dslr.md) |
 | D5 | C:1.50 | `1F0CE7E3DDA60907` | [docs/k8-dslr.md](k8-dslr.md) |
 | D500 | C:1.40 | `66A13EE6A8573486` | [docs/k8-dslr.md](k8-dslr.md) |
-| D3400 | C:1.13 | `AF08FBDBB582B587` | [docs/k8-dslr.md](k8-dslr.md) |
+| D3400 | C:1.13 | `AF08FBDBB582B587` | [docs/k8-dslr.md](k8-dslr.md)；外部 LV 超时修改报告见 [d3400-wrapper-b.md](d3400-wrapper-b.md) §7.1 |
 | D5600 | C:1.20 | `6FA0738BE53A7DE7` | [docs/k8-dslr.md](k8-dslr.md) |
-| D7500 | C:1.10–1.12 | `DC73A05066D1868C` | [d7500-external-verification.md](d7500-external-verification.md)、issue [#2](https://github.com/LuoStickmin/Nikon-Expeed-4-and-5-firmware-tool/issues/2) |
+| D7500 | C:1.10–1.12 | `DC73A05066D1868C` | [d7500-external-verification.md](d7500-external-verification.md)、issue [#2](https://github.com/LuoStickmin/Nikon-Expeed-4-and-5-firmware-tool/issues/2)、issue [#3](https://github.com/LuoStickmin/Nikon-Expeed-4-and-5-firmware-tool/issues/3) |
 
 边界：
 
 - K8 **按机型不同**；不要跨机型复用。
 - 同机型不同固件版本是否共用 K8：本仓库**未验证**（目前每个机型只解了一个版本）；
-  外部 D7500 项目（issue #2）报告 C 1.10/1.11/1.12 共用同一个 `K8`（`DC73A05066D1868C`），见
+  外部 D7500 项目（issue #2）报告 C 1.10/1.11/1.12 共用同一个 `K8`（`DC73A05066D1868C`），
+  issue #3 已在真实 C1.12 镜像上复核摘要为 True，见
   [d7500-external-verification.md](d7500-external-verification.md)。
 - 重算摘要只证明容器一致，**不证明相机接受**，也不证明镜像可信。
 - D3400 的 12 B 头尾是非零的；工具原样复制，不解释其语义。
@@ -156,12 +157,12 @@ A/B 的 body 内部结构、模块 CRC、包 CRC、XOR 加密方式完全一致�
 | D750 1.01/1.02/1.11/1.15 | A | — | 加密；`_wma` tag `crc.bin` |
 | D810 1.02/1.14 | A | — | D810 1.14 是明文样本 |
 | D810A 1.03 | A | — | 加密 |
-| D3400 1.10/1.13 | **B** | `AF08FBDBB582B587`（1.13） | Expeed 4 也可是 B；12 B 头尾非零 |
+| D3400 1.10/1.13 | **B** | `AF08FBDBB582B587`（1.13） | Expeed 4 也可是 B；12 B 头尾非零；Discord 报告 LV 超时修改成功（未复核） |
 | D5600 1.20 | **B** | `6FA0738BE53A7DE7` | Expeed 4；K8 已恢复 |
 | D850 1.31 | **B** | `C5005F49CFF65525` | Expeed 5 |
 | D5 1.50 | **B** | `1F0CE7E3DDA60907` | Expeed 5 |
 | D500 1.40 | **B** | `66A13EE6A8573486` | Expeed 5 |
-| D7500 1.12 | **B** | `DC73A05066D1868C` | Expeed 5；模块 `a1450` / `_wma_ver01.11.00` / `b1450_112`；摘要未在本机复核 |
+| D7500 1.12 | **B** | `DC73A05066D1868C` | Expeed 5；模块 `a1450` / `_wma_ver01.11.00` / `b1450_112`；摘要已由 issue #3 在 C1.12 真实头部复核 |
 | Z 5II / Z 50II / Z 6III / ZR | 新封包 `0x260` | — | 仅识别/拒绝，payload 未破 |
 
 > “加密”指 body 被 XOR；header 和空格标签始终明文。A/B 与加密/明文是两回事。

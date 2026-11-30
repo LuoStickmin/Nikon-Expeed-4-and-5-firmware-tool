@@ -1,6 +1,6 @@
 # The D3400 wrapper-B variant
 
-> Recorded: 2026-11-14
+> Recorded: 2026-11-14 (2026-11-30: added the Discord community-use report)
 > Target: Nikon D3400, `D3400_0113.bin`, main module `b1480_113.bin`
 > Nature: read-only static analysis; **no firmware, keys, or flashable images**
 
@@ -160,15 +160,31 @@ print(hashlib.sha1(body[:-16]).digest() == d[:20])  # False
 - Only `D3400_0113` was byte-checked locally; `D3400_0110` is also recorded as
   `0x20` in `key_all.json` sources but was not re-tested here;
 - `K8` is now recovered: `AF08FBDBB582B587` (see
-  [k8-dslr.en.md](k8-dslr.en.md)); whether the camera/updater checks the digest
-  was not hardware-verified, and the tool assumes it does;
+  [k8-dslr.en.md](k8-dslr.en.md)); in 2026-11 a Discord user reported successfully
+  using it to modify the LV timeout (see §7.1; not independently reproduced here);
+  this repository still has not hardware-verified flashing, and the tool assumes the
+  camera/updater checks the digest;
 - the 12 trailing header bytes are unidentified; they may relate to model,
   version, or the digest scheme;
 - no firmware samples are included; every conclusion is reproducible from a
   legally obtained image.
 
+### 7.1 Community-use report (Discord, 2026-11)
+
+- A Discord user manually reported that the D3400 `K8` recorded here
+  (`AF08FBDBB582B587`, `keys/d3400_0113_k8.json`) works for full-image repacking and
+  that they **successfully modified the LV (Live View) timeout**.
+- The report includes no issue, firmware version, field offset, or modified value; the
+  maintainers have not independently reproduced it and do not know the flashing/rollback
+  procedure used.
+- It is therefore recorded only as a **single functional community data point**: the
+  `K8` path has been used in practice, but this is not a general flashing, safety, or
+  compatibility conclusion.
+
 ## 8. One sentence
 
 **D3400 extends wrapper B from E5 into E4: it proves the wrapper is not a
 generation property, and it made `K8` the hard boundary for full-image
-repacking — a boundary lifted on 2026-11-15 (`AF08FBDBB582B587`).**
+repacking — a boundary lifted on 2026-11-15 (`AF08FBDBB582B587`). In 2026-11 a
+Discord report further showed the key being used to modify the LV timeout (single
+community data point, not independently reproduced — see §7.1).**

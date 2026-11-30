@@ -1,6 +1,6 @@
 # DSLR packaging B 的 K8
 
-> 记录日期：2026-11-15（2026-11-20 补 D5600 与外部 D7500 线索）
+> 记录日期：2026-11-15（2026-11-20 补 D5600 与外部 D7500 线索；2026-11-30 补 issue #3 与 D3400 社区使用）
 > 对象：D850 C:1.31、D5 C:1.50、D500 C:1.40、D3400 C:1.13、D5600 C:1.20
 > 性质：只读静态分析；本仓库不含任何固件样本
 
@@ -19,7 +19,9 @@
 等价）。判定标准是 K8 相同，而不是参数组合数。
 
 \* D7500 一行来自外部回报（[issue #2](https://github.com/LuoStickmin/Nikon-Expeed-4-and-5-firmware-tool/issues/2)）：
-本仓库没有跑 65,536 搜索，只用 `keys/t1.hex` 与同一生成器复算，K8 一致；摘要未用镜像复核。
+本仓库没有跑 65,536 搜索，只用 `keys/t1.hex` 与同一生成器复算，K8 一致；
+[issue #3](https://github.com/LuoStickmin/Nikon-Expeed-4-and-5-firmware-tool/issues/3)
+已在真实 C1.12 镜像上复核摘要。
 
 包装 B 的头部摘要按上游定义：
 
@@ -87,6 +89,9 @@ gcc -O2 -o k8_solve k8_solve.c
    `decrypt(repack) == plaintext`。
 3. **与既有记录一致**：D850 的 keystream、`raw`、`K8` 与外部记录（`C5005F49CFF65525`）
    完全吻合，可作为方法的基准点。
+4. **外部使用（功能侧）**：2026-11 一位 Discord 用户报告，用 D3400 的 `K8`
+   （`AF08FBDBB582B587`）成功修改了 LV 超时时长；未附版本/偏移/修改值，维护者未独立
+   复核，详见 [d3400-wrapper-b.md](d3400-wrapper-b.md) §7.1。
 
 ## 5. 复现
 
@@ -105,11 +110,15 @@ python repack_firmware.py --firmware D3400_0113.bin --out out.bin ^
 
 ## 6. 边界
 
-- **K8 是机型专属的**，五个值互不相同；不要跨机型使用。
+- **K8 是机型专属的**，本仓库恢复的五个值互不相同（D7500 的外部值另计）；不要跨机型使用。
 - **同机型不同版本是否共用 K8：本仓库未验证**。本表每个机型只解了一个版本；D850 的
   `0101`、D500 的 `0101/0111` 等需要各自再跑一次 65,536 搜索。外部 D7500 项目报告
-  同一个 `K8` 通过 C 1.10/1.11/1.12（`DC73A05066D1868C`，见 issue #2），见
-  [d7500-external-verification.md](d7500-external-verification.md)——生成器复算一致，但摘要不是本仓库复核的。
+  同一个 `K8` 通过 C 1.10/1.11/1.12（`DC73A05066D1868C`，见 issue #2），且
+  [issue #3](https://github.com/LuoStickmin/Nikon-Expeed-4-and-5-firmware-tool/issues/3)
+  已在真实 C1.12 镜像上复核摘要为 True，见
+  [d7500-external-verification.md](d7500-external-verification.md)。
+- **D3400 的外部使用**：2026-11 的 Discord 报告称用该 `K8` 修改 LV 超时时长成功；这是
+  单点社区证据，未附细节、维护者未复核（见 [d3400-wrapper-b.md](d3400-wrapper-b.md) §7.1）。
 - **必须用明文容器**。加密原包的 body 与明文不同，直接跑会得到 0 命中
   （D3400 第一次就是这么失败的）。这是最容易踩的坑。
 - **只有头部摘要**。`header[0x14:0x20]` 的 12 字节不参与校验，仍按原样复制。

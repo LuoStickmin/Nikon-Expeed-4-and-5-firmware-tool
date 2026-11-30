@@ -1,6 +1,6 @@
 # DSLR packaging-B `K8`
 
-> Recorded: 2026-11-15 (2026-11-20: added D5600 and the external D7500 lead)
+> Recorded: 2026-11-15 (2026-11-20: added D5600 and the external D7500 lead; 2026-11-30: added issue #3 and the D3400 community use)
 > Targets: D850 C:1.31, D5 C:1.50, D500 C:1.40, D3400 C:1.13, D5600 C:1.20
 > Nature: read-only static analysis; no firmware samples in this repository
 
@@ -22,7 +22,8 @@ not by how many parameter sets coincide.
 \* The D7500 row is an external report
 ([issue #2](https://github.com/LuoStickmin/Nikon-Expeed-4-and-5-firmware-tool/issues/2)):
 no 65,536 search was run here; the value only reproduces with the same generator and
-`keys/t1.hex`. Its digest was not re-checked against an image.
+`keys/t1.hex`. [Issue #3](https://github.com/LuoStickmin/Nikon-Expeed-4-and-5-firmware-tool/issues/3)
+has since verified the digest on a real C1.12 image.
 
 The wrapper-B header digest is, per the upstream definition:
 
@@ -96,6 +97,10 @@ overrides the digest start offset (default `0x20`).
 3. **Consistency with the prior record**: D850's keystream, `raw` and
    `K8` (`C5005F49CFF65525`) match the external record exactly, anchoring the
    method.
+4. **External use (functional)**: in 2026-11 a Discord user reported successfully
+   modifying the LV timeout with the D3400 `K8` (`AF08FBDBB582B587`); no version,
+   offset, or modified value was provided, and the maintainers did not reproduce it —
+   see [d3400-wrapper-b.en.md](d3400-wrapper-b.en.md) §7.1.
 
 ## 5. Reproduce
 
@@ -114,12 +119,17 @@ python repack_firmware.py --firmware D3400_0113.bin --out out.bin ^
 
 ## 6. Limits
 
-- **`K8` is per-model**: all five values differ; do not reuse across models.
+- **`K8` is per-model**: the five values recovered here differ (the external D7500 value is separate); do not reuse across models.
 - **Cross-version reuse is unverified here**. Only one version per model was solved;
   other versions (D850 `0101`, D500 `0101`/`0111`, …) need their own 65,536 search.
   An external D7500 project reports one `K8` (`DC73A05066D1868C`, issue #2) validating
-  C 1.10/1.11/1.12 — generator-consistent here, but not digest-checked by this repository; see
+  C 1.10/1.11/1.12, and
+  [issue #3](https://github.com/LuoStickmin/Nikon-Expeed-4-and-5-firmware-tool/issues/3)
+  verified the digest on a real C1.12 image; see
   [d7500-external-verification.en.md](d7500-external-verification.en.md).
+- **D3400 external use**: a 2026-11 Discord report says the `K8` was used to modify the
+  LV timeout successfully; this is a single community data point with no details and no
+  independent reproduction (§7.1 of [d3400-wrapper-b.en.md](d3400-wrapper-b.en.md)).
 - **The plaintext container is required**. An encrypted image has a different body
   and yields zero hits — the first D3400 attempt failed exactly this way.
 - **Header digest only**. The 12 bytes at `header[0x14:0x20]` are not covered and
