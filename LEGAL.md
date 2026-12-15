@@ -108,7 +108,7 @@ redistributing this project does not violate laws applicable to you.
 - `extract_key.py` 与 `decrypt_firmware.py` 原样来自
   [WonderLantern/nikon-fw-key-tool](https://github.com/WonderLantern/nikon-fw-key-tool)
   （GPL-3.0），其版权归原作者/贡献者。
-- 第三方依赖：NumPy（BSD-3-Clause）、Capstone（BSD-3-Clause）；它们的许可证归各自作者。
+- 第三方依赖：NumPy（BSD-3-Clause）；其许可证归各自作者。
 - 本法律声明不改变、也不对 GPL-3.0 代码附加任何额外限制；若本声明与 `LICENSE` 就代码
   发生冲突，以 `LICENSE` 为准。对固件、派生数据与商标的限制独立于代码许可证。
 
@@ -118,8 +118,7 @@ redistributing this project does not violate laws applicable to you.
 - `extract_key.py` and `decrypt_firmware.py` are copied verbatim from
   [WonderLantern/nikon-fw-key-tool](https://github.com/WonderLantern/nikon-fw-key-tool)
   (GPL-3.0); copyright remains with its authors/contributors.
-- Third-party dependencies: NumPy (BSD-3-Clause), Capstone (BSD-3-Clause); their licenses belong
-  to their respective authors.
+- Third-party dependencies: NumPy (BSD-3-Clause); its license belongs to its authors.
 - This notice does not change or add restrictions to code licensed under GPL-3.0; if this notice
   conflicts with `LICENSE` regarding code, `LICENSE` controls. The restrictions on firmware,
   derived data, and trademarks are independent of the code license.
