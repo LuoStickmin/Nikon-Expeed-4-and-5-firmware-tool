@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Repack a legacy Nikon DSLR firmware image and re-seal every checksum.
 
-The container is described in the `nikon-fw-docs` documentation project (§2).
+The container layout is summarized in README.md.
 All offsets are body-relative,
 where the body starts at the plaintext 32-space label:
 
@@ -49,7 +49,7 @@ header is copied verbatim and any body edit is refused (exit 8) as stale unless
 Directory tags: the 8 reserved bytes are zero in every DSLR sample except the
 D750 `_wma_ver01.00.00` entry, whose tag is ASCII `crc.bin`. A strict
 decrypt_firmware.py rejects that image even though its CRCs are correct
-(documentation §9.1). The tag is preserved byte for byte by default; --zero-tags
+(see README.md, "Known issues and limitations"). The tag is preserved byte for byte by default; --zero-tags
 canonicalises it to zero on request. The self-check always validates the rebuilt
 container twice: as written (relaxed tag rule) and with the tags canonicalised
 (strict decrypt_firmware.validate_firmware).
@@ -253,7 +253,7 @@ def decode(raw, hdr, tables, path):
 
     Plaintext is tried first: the directory and both CRC levels have to pass.
     Only if that fails is the body XORed and the same test repeated, so a
-    plaintext container is never damaged by a second XOR (documentation §9.5).
+    plaintext container is never damaged by a second XOR (see README.md).
     """
     plain_error = None
     try:
